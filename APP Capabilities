@@ -1,0 +1,543 @@
+Here is the complete text you can use to describe the MATLAB app:
+
+# Quasi-Optical Bistatic 3D Free-Space Measurement and Material Analysis App
+
+This MATLAB application is an interactive tool for designing, visualizing, simulating, planning, and analyzing free-space electromagnetic measurements using horn antennas, samples, Gaussian-beam illumination, reflection, transmission, and complex S-parameter material retrieval.
+
+The application combines a 3D measurement-geometry simulator, material-response calculator, symbolic tensor workspace, acquisition planner, illumination diagnostics, and free-space material-retrieval methods.
+
+## Main capabilities
+
+### 1. Free-space measurement configuration
+
+The app supports two measurement modes:
+
+- Reflection mode, with the transmitter and receiver located in front of the sample.
+- Transmission mode, with the receiver located behind the sample on the transmission axis.
+
+The user can define:
+
+- Center frequency.
+- Low and high frequency limits.
+- Horn-to-sample distance.
+- Horn layout angle.
+- Horn aperture size.
+- Sample width and height.
+- Polarization angle.
+- Sample yaw, pitch, and roll.
+- Lens position.
+- Lens focal length.
+- Presence or absence of ideal focusing lenses.
+- Material thickness.
+
+All parameters can be entered numerically or adjusted with sliders.
+
+### 2. Horn-aperture estimation
+
+The horn aperture can be entered manually or estimated from a nominal standard-horn gain of:
+
+- 15 dBi.
+- 20 dBi.
+- 25 dBi.
+
+The estimated aperture uses an assumed aperture efficiency of 50 percent. The app displays the aperture value and the assumptions used in the calculation.
+
+### 3. 3D geometry visualization
+
+The app displays a three-dimensional representation of:
+
+- Tx horn.
+- Rx horn.
+- Sample plate.
+- Sample orientation.
+- Incident beam direction.
+- Reflected beam direction.
+- Transmission path.
+- Receiver alignment.
+- Gaussian beam envelope.
+- Sample footprint.
+- Rotation of the sample coordinate system.
+
+The sample can be rotated using yaw, pitch, and roll angles while the horn positions remain fixed.
+
+### 4. Electromagnetic field-region analysis
+
+The app estimates the measurement region using the horn aperture and frequency:
+
+- Reactive near field.
+- Radiating near field or Fresnel region.
+- Far field or Fraunhofer region.
+
+It calculates:
+
+- Reactive near-field limit.
+- Far-field starting distance.
+- Aperture size in wavelengths.
+- Gaussian beam radius.
+- Beam radius at the sample.
+- Beam radius at the far-field reference distance.
+- Beam divergence.
+- Gaussian beam waist.
+- Lens-generated beam waist position.
+
+The field-region limits are based on the bare horn aperture, even when a lens is enabled.
+
+### 5. Gaussian-beam illumination analysis
+
+The application uses an approximate paraxial Gaussian-beam model to estimate illumination of the sample.
+
+It calculates:
+
+- Gaussian beam radius.
+- Beam waist.
+- Wavefront curvature.
+- Curvature radius.
+- Beam divergence.
+- Maximum transverse distance across the sample.
+- Gaussian phase variation across the sample.
+- Strongest electric field at the sample boundary.
+- Approximate Gaussian power intercepted by the sample.
+- Receiver pointing mismatch.
+- Specular-direction mismatch.
+
+The app also provides engineering guidance based on:
+
+- A 22.5-degree maximum curvature-phase guideline.
+- A −20 dB boundary-field guideline.
+
+These values are engineering guidance only. They are not accuracy guarantees or standards-compliance limits.
+
+### 6. Material presets and custom materials
+
+The app includes the following material options:
+
+- Perfect conductor.
+- Metal with finite conductivity.
+- Illustrative lossy absorber.
+- Lossless dielectric.
+- Air or vacuum.
+- Custom material.
+
+For a custom material, the user can enter:
+
+- Real relative permittivity.
+- Dielectric loss.
+- Real relative permeability.
+- Magnetic loss.
+- Electrical conductivity.
+- Sample thickness.
+
+The application automatically updates the simulated reflection, transmission, absorption, phase, and power results when material parameters are changed.
+
+### 7. Material-response simulation
+
+The app models a homogeneous, isotropic air–slab–air structure with:
+
+- Finite sample thickness.
+- Oblique incidence.
+- TE polarization.
+- TM polarization.
+- Multiple internal reflections.
+- Dielectric loss.
+- Magnetic loss.
+- Conductive loss.
+- Polarization-weighted results.
+
+It calculates:
+
+- Complex reflection coefficient.
+- Complex transmission coefficient.
+- TE reflection and transmission.
+- TM reflection and transmission.
+- Reflectance.
+- Transmittance.
+- Absorptance.
+- Reflection phase.
+- Transmission phase.
+- Polarization-weighted reflection.
+- Polarization-weighted transmission.
+- Polarization-weighted absorption.
+- Approximate reflected beam power.
+- Approximate transmitted beam power.
+- Approximate absorbed beam power.
+
+The material response satisfies the passive power relationship:
+
+\[
+A = 1 - R - T
+\]
+
+### 8. Frequency-dependent plots
+
+The app can display:
+
+- Material reflection, transmission, and absorption versus frequency.
+- Far-field main-lobe behavior versus sample distance.
+- Gaussian beam radius versus distance.
+- Field-region limits versus frequency.
+- Sample footprint and Gaussian illumination.
+- 3D measurement geometry.
+
+The frequency sweeps use the user-defined low and high frequency limits.
+
+### 9. Approximate specular RCS calculation
+
+For reflection measurements, the app provides an approximate large-flat-plate specular radar-cross-section scale.
+
+This calculation uses:
+
+- Sample width.
+- Sample height.
+- Incidence angle.
+- Wavelength.
+- Material reflectance.
+
+The app clearly identifies this as an approximate specular far-field plate result. It is not a complete bistatic RCS calculation and does not predict off-specular scattering toward an arbitrary receiver.
+
+### 10. Illumination diagnostics
+
+The illumination-diagnostics panel reports:
+
+- Gaussian wavefront curvature.
+- Curvature phase variation.
+- Spherical phase companion estimate.
+- Beam divergence.
+- Strongest boundary electric field.
+- Boundary-field level in decibels.
+- Receiver alignment error.
+- Sample-beam interception.
+- Lens validity.
+- Grazing-incidence availability.
+- Zero-distance launch-plane assumptions.
+
+The diagnostics are kept separate from material-retrieval validity. An illumination warning does not automatically invalidate a numerical retrieval.
+
+### 11. Symbolic material-tensor workspace
+
+The symbolic workspace allows the user to study:
+
+- Permittivity tensors.
+- Permeability tensors.
+- Conductivity tensors.
+- Material-coordinate systems.
+- Laboratory-coordinate systems.
+- General anisotropic materials.
+- Reciprocal materials.
+- Diagonal material-axis models.
+- Isotropic materials.
+- Sample yaw, pitch, and roll.
+- Tensor rotation from material coordinates to laboratory coordinates.
+- Incidence angle.
+- Azimuth angle.
+- TE and TM polarization.
+- Reflection and transmission geometry.
+- Receiver pointing equations.
+- Polarized S-parameter blocks.
+- Maxwell boundary equations.
+- Anisotropic slab equations.
+- Constrained inverse problems.
+- Scalar normal-incidence retrieval as a special case.
+
+The symbolic matrices remain symbolic. They do not automatically contain measured or fitted material values.
+
+### 12. Measurement-acquisition planning
+
+The acquisition planner allows the user to define:
+
+- Reflection-only measurements.
+- Transmission-only measurements.
+- Reflection plus transmission.
+- Incidence-angle sweeps.
+- Receiver observation arcs.
+- Azimuth sweeps.
+- Known sample orientations.
+- Two co-polarized channels.
+- Four polarization channels.
+- Number of frequency points.
+
+The app calculates:
+
+- Number of geometric configurations.
+- Number of polarization channels.
+- Number of scattering blocks.
+- Number of trace acquisitions.
+- Number of complex frequency samples.
+- Number of matched S11/S21 pairs.
+- Number of co-polarized pairs.
+- Number of cross-polarized pairs.
+
+The planner explains the difference between:
+
+- An incidence sweep, where the illumination angle changes.
+- An Rx observation arc, where the receiver direction changes while illumination remains fixed.
+
+Off-specular receiver-arc data cannot be inserted directly into a plane-wave Fresnel or NRW material inversion.
+
+### 13. S-parameter import and material retrieval
+
+The app can convert calibrated complex free-space S-parameters into material properties.
+
+The user can:
+
+- Enter a single complex S11/S21 pair manually.
+- Import a frequency spectrum from CSV.
+- Import a Touchstone 1 `.s2p` file.
+- Use real/imaginary data.
+- Use magnitude/phase data.
+- Use dB/phase data.
+- Select the sample thickness.
+- Select incidence angle.
+- Select TE or TM polarization.
+- Select the propagation branch.
+- Set a minimum trustworthy transmission amplitude.
+- Set a maximum acceptable model residual.
+- Enable or disable phase unwrapping.
+- Confirm that the data are calibrated to the sample faces.
+
+The importer checks for:
+
+- Missing columns.
+- Invalid values.
+- Duplicate frequencies.
+- Missing phase information.
+- Unsupported file formats.
+- Malformed channel data.
+
+### 14. Implemented retrieval methods
+
+The app provides three free-space retrieval methods.
+
+#### NRW method
+
+The NRW method retrieves:
+
+- Complex relative permittivity.
+- Complex relative permeability.
+- Bulk refractive index.
+- Normal propagation factor.
+- Normal propagation constant.
+- Polarization-normalized impedance.
+
+NRW supports:
+
+- Normal incidence.
+- Oblique incidence.
+- TE polarization.
+- TM polarization.
+
+#### NIST iterative method
+
+The NIST iterative method retrieves:
+
+- Complex relative permittivity.
+
+It assumes:
+
+\[
+\mu_r = 1
+\]
+
+The user can specify:
+
+- Initial complex permittivity.
+- Maximum number of iterations.
+- Newton convergence tolerance.
+
+This method uses an iterative solution and frequency continuation.
+
+#### New non-iterative method
+
+The new non-iterative method retrieves:
+
+- Complex relative permittivity.
+
+It also assumes:
+
+\[
+\mu_r = 1
+\]
+
+It uses a direct propagation-based calculation and does not require an initial permittivity estimate.
+
+### 15. Two-channel and four-channel S-parameter processing
+
+The application supports:
+
+- S11 and S21 input.
+- S11, S21, S12, and S22 input.
+
+For four-channel data, the app can form a reciprocal symmetric slab estimate using:
+
+\[
+S_{11,\mathrm{sym}} = \frac{S_{11}+S_{22}}{2}
+\]
+
+\[
+S_{21,\mathrm{sym}} = \frac{S_{21}+S_{12}}{2}
+\]
+
+The original four channels remain available for comparison. The app checks:
+
+- Model reconstruction residual.
+- Channel asymmetry.
+- Raw input passivity.
+- Reconstruction against all available channels.
+- Maximum power gain.
+
+### 16. Retrieval results and validation
+
+The retrieval-results panel displays:
+
+- Real permittivity.
+- Permittivity loss.
+- Real permeability.
+- Permeability loss.
+- Refractive index.
+- Propagation branch.
+- Reconstruction residual.
+- Normal propagation factor.
+- Normal propagation constant.
+- TE or TM impedance.
+- Validity status.
+- Error or warning messages.
+
+The application also reconstructs:
+
+- Complex reflection.
+- Complex transmission.
+
+The measured and reconstructed channels can be plotted together to evaluate the quality of the retrieval.
+
+### 17. TE/TM comparison
+
+The app can compare two polarization datasets, such as:
+
+- TE and TM measurements.
+- Opposite polarization spectra.
+- Independently imported polarization files.
+- Synthetic TE and TM data.
+
+The comparison displays:
+
+- TE permittivity.
+- TM permittivity.
+- TE permeability.
+- TM permeability.
+- Complex permittivity difference.
+- Complex permeability difference.
+- Input and reconstructed reflection.
+- Input and reconstructed transmission.
+
+The comparison requires compatible:
+
+- Frequency grids.
+- Sample thicknesses.
+- Incidence angles.
+- Measurement conditions.
+
+TE/TM disagreement may indicate measurement or model inconsistency. It does not automatically prove material anisotropy.
+
+### 18. Synthetic examples
+
+The app provides synthetic examples with known properties.
+
+The supplied benchmark includes:
+
+- 6 GHz frequency.
+- 10 mm sample thickness.
+- 45-degree incidence.
+- Relative permittivity of approximately \(4-j0.08\).
+- Relative permeability equal to 1.
+
+The app can also generate a broadband synthetic spectrum using the current simulation band and material settings.
+
+Synthetic data are clearly identified as generated data. They are not presented as experimental measurements.
+
+### 19. Export functions
+
+The application can export:
+
+- 3D geometry plots.
+- Sample-footprint plots.
+- Field-region plots.
+- Gaussian-beam plots.
+- Material R/T/A plots.
+- Simulated material results.
+- Retrieved permittivity.
+- Retrieved permeability.
+- Reflection reconstruction.
+- Transmission reconstruction.
+- TE/TM comparison plots.
+- Symbolic tensor matrices.
+- Acquisition-plan tables.
+- Method-comparison tables.
+
+Exports can include:
+
+- PNG graphics.
+- CSV data.
+- Parameter-table PNG files.
+- Complex input channels.
+- Retrieved material values.
+- Reconstructed channels.
+- Branch information.
+- Residuals.
+- Validity status.
+- Material assumptions.
+- Geometry settings.
+- Illumination diagnostics.
+- Synthetic-data provenance.
+- Simulation setup snapshots.
+
+### 20. Variables and equations guide
+
+The app includes an integrated guide explaining:
+
+- Every user input.
+- Every calculated output.
+- Units.
+- Coordinate systems.
+- Gaussian-beam equations.
+- Lens equations.
+- Sample-rotation equations.
+- Slab reflection and transmission equations.
+- TE/TM polarization equations.
+- Power-budget equations.
+- Approximate RCS equations.
+- S-parameter retrieval equations.
+- Measurement-planning equations.
+- Model assumptions and limitations.
+
+The guides can also be opened in larger windows or viewed as standalone offline HTML pages.
+
+## Important limitations
+
+The current application is designed for:
+
+- Free-space measurements.
+- Homogeneous samples.
+- Isotropic scalar material models.
+- Air on both sides of the sample.
+- Known sample thickness.
+- Calibrated complex reflection and transmission.
+- A fixed incidence angle for each retrieval spectrum.
+
+The application does not currently perform:
+
+- Full anisotropic tensor retrieval.
+- General multilayer inversion.
+- Reflection-only material retrieval.
+- Time-domain gating.
+- Full antenna-coupling simulation.
+- Finite-element full-wave simulation.
+- Edge diffraction.
+- Surface roughness modeling.
+- Lateral beam displacement.
+- Receiver-mode overlap calculations.
+- Independent separation of dielectric loss and conductivity from one effective permittivity.
+- Waveguide or coaxial-fixture SCL retrieval.
+- Experimental accuracy certification.
+
+Two-horn reflection measurements normally produce an instrument S21 signal. The sample S11 used by the material equations must be calibrated and de-embedded to the sample reference plane.
+
+Synthetic examples demonstrate software behavior and mathematical recovery. They do not prove experimental accuracy.

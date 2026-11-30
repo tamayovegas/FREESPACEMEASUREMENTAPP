@@ -26,7 +26,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site/assets
-          cp docs/index.html docs/site.css Retrieval_method.html Variables_and_equations.html SymbolicTensors.html _site/
+          cp docs/index.html docs/app-guide.html docs/site.css Retrieval_method.html Variables_and_equations.html SymbolicTensors.html _site/
           cp docs/assets/*.png _site/assets/
       - uses: actions/upload-pages-artifact@v3
         with:

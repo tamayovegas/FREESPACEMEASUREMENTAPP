@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the Free Space Measurements MATLAB app, including 3D geometry, Gaussian illumination, material simulation, acquisition planning, and complex S-parameter retrieval.">
+  <title>App capabilities | Free Space Measurements</title>
+  <link rel="stylesheet" href="site.css?v=app-capabilities">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="brand" href="./">Free Space Measurements</a>
+        <div class="nav-links">
+          <a href="./#setups">Setups</a>
+          <a href="./#workflow">Workflow</a>
+          <a href="./#science">Science</a>
+          <a href="app-guide.html" aria-current="page">App capabilities</a>
+          <a href="./#references">References</a>
+          <a href="./#documentation">Guides</a>
+        </div>
+      </nav>
+      <div class="hero-layout guide-hero">
+        <div>
+          <h1>App capabilities</h1>
+          <p class="intro">Plan a free-space microwave measurement in MATLAB. Position the horns and sample, inspect the beam, simulate the material response, and retrieve properties from calibrated complex S-parameters.</p>
+          <div class="actions">
+            <a class="button primary" href="https://matlab.mathworks.com/open/github/v1?repo=tamayovegas/FREESPACEMEASUREMENTAPP&amp;file=QuasiOpticalBistatic3D.m">Open in MATLAB Online</a>
+            <a class="button secondary" href="#contents">Browse capabilities</a>
+          </div>
+          <p class="start-note">MATLAB Online requires sign-in. Follow the <a href="./#workflow">measurement workflow</a> to try the synthetic example.</p>
+        </div>
+        <figure class="hero-figure">
+          <a href="assets/illumination-diagnostics.png">
+            <img src="assets/illumination-diagnostics.png" width="1580" height="917" alt="MATLAB Simulation workspace with a bistatic setup, sample footprint, field-region plot, beam-radius curve, and illumination diagnostics">
+          </a>
+          <figcaption>Simulated bistatic reflection at 10 GHz with ideal lenses. Select the image to view it at full size.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap guide-layout" id="contents">
+    <nav class="guide-contents" aria-label="Capabilities on this page">
+      <p><strong>On this page</strong></p>
+      <ul>
+        <li><a href="#geometry">Geometry and illumination</a></li>
+        <li><a href="#materials">Material simulation</a></li>
+        <li><a href="#planning">Tensors and acquisition</a></li>
+        <li><a href="#retrieval">S-parameter retrieval</a></li>
+        <li><a href="#exports">Exports and guides</a></li>
+        <li><a href="#limitations">Model limits</a></li>
+      </ul>
+    </nav>
+
+    <main class="guide-body" id="main" tabindex="-1">
+      <section class="section" id="geometry" aria-labelledby="geometry-heading">
+        <h2 id="geometry-heading">Geometry and illumination</h2>
+
+        <h3 id="configuration">Free-space measurement configuration</h3>
+        <p>In <strong>Reflection</strong> mode, separate Tx and Rx horns are on the incident side of the sample. In <strong>Transmission</strong> mode, Rx is behind the sample on the straight-through axis.</p>
+        <ul>
+          <li>Set the center frequency and the low and high endpoints of the frequency sweeps.</li>
+          <li>Set the horn-to-sample distance, horn layout angle, horn aperture, sample width and height, and electric-field polarization angle.</li>
+          <li>Set sample yaw, pitch, roll, and normal thickness. Enable ideal Tx/Rx lenses and set lens position and focal length to compare bare and focused illumination.</li>
+        </ul>
+        <p>Use the numeric fields for exact values. Sliders are available for the center frequency and the main geometry controls. <a href="Variables_and_equations.html#controls">Control names and units</a></p>
+
+        <h3 id="horn-aperture">Horn-aperture estimation</h3>
+        <p>Enter the largest span of the horn opening or estimate an equivalent aperture from a nominal gain of <strong>15, 20, or 25 dBi</strong>. The estimate assumes <strong>50% aperture efficiency</strong>, uses the center frequency, and holds the estimated aperture fixed through the sweep. The app shows the resulting aperture and assumptions.</p>
+
+        <h3 id="geometry-view">3D geometry visualization</h3>
+        <p>Inspect the Tx and Rx horns, sample plate and local axes, incident and reflected directions, straight-through path, Gaussian beam envelope, and footprint. Rotate the sample with yaw, pitch, and roll while the horn positions stay fixed. The app shows how the rotation changes the actual incidence angle and the receiver’s alignment with the expected path. <a href="./#setups">Compare the four measurement setups</a></p>
+
+        <h3 id="field-regions">Electromagnetic field regions</h3>
+        <p>The app estimates the reactive near field, radiating near field (Fresnel region), and far field (Fraunhofer region) from the aperture and wavelength. The readout gives the reactive near-field limit, far-field start, and aperture size in wavelengths. These are bare-horn reference distances, including in views with lenses.</p>
+        <div class="formula" aria-label="Wavelength and approximate far-field start">
+          <span>λ<sub>0</sub> = <var>c</var>/<var>f</var></span>
+          <span><var>R</var><sub>FF</sub> ≈ 2<var>D</var><sup>2</sup>/λ<sub>0</sub></span>
+        </div>
+        <p>Here <var>c</var> is the speed of light, <var>f</var> is frequency, and <var>D</var> is the largest aperture span. <a href="./#illumination">Field-region equations and worked example</a></p>
+
+        <h3 id="gaussian-illumination">Gaussian-beam illumination</h3>
+        <p>The paraxial Gaussian model estimates beam radius at the sample and at the far-field reference distance, beam divergence, and the waist radius and location with and without an ideal thin lens. It projects the beam onto the tilted sample to estimate the illuminated footprint, intercepted power, and spillover. <a href="Variables_and_equations.html#beam">Beam and lens equations</a></p>
+
+        <h3 id="illumination-diagnostics">Illumination diagnostics</h3>
+        <ul>
+          <li>Read the local wavefront curvature and curvature radius, maximum transverse radius across the sample, and predicted Gaussian phase variation. The spherical phase estimate is a separate geometric comparison.</li>
+          <li>Check the strongest electric field along the sample boundary, in linear units relative to the on-axis field and in dB. The panel also reports beam divergence, interception, receiver pointing offset, and whether the lens is active.</li>
+          <li>The diagnostics flag near-grazing conditions and identify the idealized launch-plane assumption at zero horn distance.</li>
+        </ul>
+        <p class="model-note">The <strong>22.5° phase variation</strong> and <strong>−20 dB boundary field</strong> values are engineering guidelines. An illumination warning does not change numerical retrieval validity or certify experimental accuracy.</p>
+
+        <h3 id="frequency-plots">Frequency and distance plots</h3>
+        <p>The center frequency drives the 3D view, sample footprint, and point readouts. The low and high endpoints drive the field-region and material-response sweeps. In the fourth plot, choose reflection, transmission, and absorption versus frequency, Gaussian beam radius versus distance, or the far-field-reference footprint overlaid with the footprint at the actual sample distance.</p>
+      </section>
+
+      <section class="section" id="materials" aria-labelledby="materials-heading">
+        <h2 id="materials-heading">Material simulation</h2>
+
+        <h3 id="material-presets">Material presets and custom materials</h3>
+        <p>Choose a perfect conductor (PEC), finite-conductivity metal, illustrative lossy absorber, lossless dielectric, air or vacuum, or a custom material.</p>
+        <p>For a custom slab, set the real parts of relative permittivity and permeability, their positive electric and magnetic loss terms, conductivity in S/m, and normal thickness in mm. The simulation updates reflection, transmission, absorption, phase, and the power budget when you change an input. <a href="Variables_and_equations.html#material">Material inputs and sign convention</a></p>
+
+        <h3 id="slab-response">Material-response simulation</h3>
+        <p>The forward model treats the sample as a homogeneous, isotropic slab with air on both sides. It accounts for finite thickness, oblique incidence, multiple internal reflections, and dielectric, magnetic, and conductive loss. It calculates the complex reflection and transmission coefficients, including phase, for transverse electric (TE) and transverse magnetic (TM) polarizations, with power-weighted results for the chosen electric-field angle.</p>
+        <div class="formula" aria-label="Passive power fractions at the slab">
+          <span><var>R</var> = |<var>r</var>|<sup>2</sup></span>
+          <span><var>T</var> = |<var>t</var>|<sup>2</sup></span>
+          <span><var>A</var> = 1 − <var>R</var> − <var>T</var></span>
+        </div>
+        <p>Here <var>R</var>, <var>T</var>, and <var>A</var> are reflected, transmitted, and absorbed fractions of the power incident on the slab. Multiplying each by the estimated intercepted fraction gives a whole-beam estimate. The remainder is spillover. Return loss and insertion loss are reported in dB. <a href="./#slab-physics">Slab equations and power budget</a></p>
+
+        <h3 id="specular-rcs">Approximate specular radar cross section</h3>
+        <p>In reflection mode, the app estimates a large-flat-plate specular radar cross section (RCS) from the sample width and height, incidence angle, wavelength, and reflectance. This scale assumes uniform far-field illumination and observation in the specular direction. Use the receiver offset to check alignment with that direction. <a href="Variables_and_equations.html#rcs">Plate approximation and assumptions</a></p>
+      </section>
+
+      <section class="section" id="planning" aria-labelledby="planning-heading">
+        <h2 id="planning-heading">Tensors and acquisition</h2>
+
+        <h3 id="symbolic-workspace">Symbolic material-tensor workspace</h3>
+        <p>Study relative permittivity, relative permeability, and conductivity tensors in the material and laboratory coordinate frames. Choose general anisotropic, reciprocal, diagonal material-axis, or isotropic assumptions. Examine how sample yaw, pitch, and roll rotate the tensors from the material frame into the lab frame.</p>
+        <p>The workspace covers incidence and azimuth, TE/TM bases, reflection and transmission paths, receiver pointing equations, polarized S-parameter blocks, Maxwell boundary equations, and anisotropic slab equations. It describes the constrained inverse problem and derives the scalar normal-incidence special case. The entries remain symbolic. <a href="SymbolicTensors.html">Open the symbolic workspace</a></p>
+
+        <h3 id="acquisition-planner">Measurement-acquisition planning</h3>
+        <p>Plan reflection, transmission, or both, with angle and azimuth sweeps, known sample orientations, and frequency points per trace. Select two co-polarized channels or all four channels, including both cross-polarizations.</p>
+        <p>The planner counts geometric configurations, polarization channels, reflection and transmission blocks, trace acquisitions, complex frequency samples, and eligible matched S<sub>11</sub>/S<sub>21</sub> samples, including co- and cross-polarized counts. An <strong>incidence sweep</strong> changes the illumination angle. An <strong>Rx observation arc</strong> moves the receiver while illumination stays fixed. A calibrated, matched specular reflection and transmission pair is required for slab retrieval.</p>
+        <figure class="science-figure">
+          <a href="assets/symbolic-tensor-planner.png"><img src="assets/symbolic-tensor-planner.png" width="1580" height="917" loading="lazy" alt="MATLAB measurement planner showing angle and polarization settings, acquisition counts, and the horn and sample sketch"><span>View full size</span></a>
+          <figcaption>This example schedules 14 geometries and 56 traces with two co-polarized channels and both reflection and transmission.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="retrieval" aria-labelledby="retrieval-heading">
+        <h2 id="retrieval-heading">S-parameter retrieval</h2>
+
+        <h3 id="data-import">Import calibrated complex data</h3>
+        <p>Enter one complex S<sub>11</sub>/S<sub>21</sub> pair by hand, import a CSV spectrum, or read a Touchstone 1 <code>.s2p</code> file. The importer accepts real/imaginary, magnitude/phase, and dB/phase representations and checks for missing or ambiguous columns, missing phase, malformed values, duplicate frequencies, and unsupported formats.</p>
+        <p>Specify the normal thickness, fixed incidence angle, TE or TM polarization, minimum trustworthy transmission amplitude, and maximum model residual. For the closed-form methods, choose the initial propagation branch and whether to unwrap phase. Confirm that the complex channels are calibrated to the sample faces before calculating. <a href="Retrieval_method.html">Input formats and retrieval workflow</a></p>
+        <p class="model-note">A reflection captured by two horns commonly arrives as raw VNA S<sub>21</sub>. After laboratory calibration and de-embedding, assign that complex coefficient to the app’s sample-face reflection input, S<sub>11</sub>. Assign the calibrated through measurement to sample-face S<sub>21</sub>. <a href="./#calibration">Calibration and reference planes</a></p>
+
+        <h3 id="retrieval-methods">Implemented retrieval methods</h3>
+        <table class="methods">
+          <caption>Choose a method for the incidence angle and magnetic assumptions.</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Settings and outputs</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="Retrieval_method.html#nrw">NRW</a></th><td>Normal or fixed oblique incidence with TE or TM specified. Retrieves complex relative permittivity and permeability, the bulk refractive index, normalized normal propagation, the normal propagation constant, and polarization-normalized impedance.</td></tr>
+            <tr><th scope="row"><a href="Retrieval_method.html#nist">NIST iterative</a></th><td>Normal incidence with μ<sub>r</sub> = 1. Retrieves complex relative permittivity using Newton iteration and frequency continuation. Set the initial complex permittivity, iteration limit, and Newton tolerance.</td></tr>
+            <tr><th scope="row"><a href="Retrieval_method.html#noniterative">New non-iterative</a></th><td>Normal incidence with μ<sub>r</sub> = 1. Retrieves complex relative permittivity directly from propagation using the selected branch. The method requires no initial permittivity estimate.</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="channel-processing">Two-channel and four-channel processing</h3>
+        <p>Use S<sub>11</sub> and S<sub>21</sub> as a pair, or import those two channels plus S<sub>12</sub> and S<sub>22</sub>. The four-channel option projects the inputs onto the reciprocal, symmetric slab model.</p>
+        <div class="formula" aria-label="Symmetric reflection and transmission coefficients">
+          <span>S<sub>11,sym</sub> = (S<sub>11</sub> + S<sub>22</sub>)/2</span>
+          <span>S<sub>21,sym</sub> = (S<sub>21</sub> + S<sub>12</sub>)/2</span>
+        </div>
+        <p>The app retains the four input channels, reports their asymmetry and maximum power gain, checks input passivity, and compares the reconstructed result against every supplied channel.</p>
+
+        <h3 id="retrieval-results">Retrieval results and validation</h3>
+        <p>Review the real and loss parts of permittivity and permeability, refractive index, selected branch, reconstruction residual, normalized normal propagation, normal propagation constant, and TE or TM impedance. The table marks valid and flagged points and explains errors or warnings. The permeability plots and exports indicate when μ<sub>r</sub> = 1 was assumed.</p>
+        <p>Compare the complex input and reconstructed reflection and transmission together to check model agreement. A small reconstruction residual can occur for more than one propagation branch. <a href="Retrieval_method.html#quality">Branch selection and quality checks</a></p>
+
+        <h3 id="polarization-comparison">TE/TM comparison</h3>
+        <p>Load an independent opposite-polarization spectrum, or generate the app’s synthetic TE and TM pair. The data must share the frequency grid, normal thickness, and incidence angle, with compatible calibration and measurement conditions.</p>
+        <p>Compare the recovered TE and TM permittivity and permeability, their complex TE − TM differences, and the input and reconstructed reflection and transmission channels. Disagreement can reflect measurement or model inconsistency and cannot by itself establish anisotropy.</p>
+
+        <h3 id="synthetic-examples">Synthetic examples</h3>
+        <p>The <strong>Paper benchmark</strong> uses 6 GHz, a 10 mm slab, 45° incidence, ε<sub>r</sub> = 4 − j0.08, and μ<sub>r</sub> = 1. The broadband example generates a spectrum from the current simulation band and material. Both are labeled as synthetic and provide known inputs for checking numerical recovery. Experimental accuracy against calibrated reference measurements remains unverified.</p>
+        <figure class="science-figure">
+          <a href="assets/synthetic-nrw-reconstruction.png"><img src="assets/synthetic-nrw-reconstruction.png" width="1580" height="917" loading="lazy" alt="MATLAB plots showing the synthetic and reconstructed TE and TM reflection and transmission channels over frequency"><span>View full size</span></a>
+          <figcaption>NRW reconstruction of the broadband synthetic example. The curves overlay the input and reconstructed complex channels for both polarizations.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="exports" aria-labelledby="exports-heading">
+        <h2 id="exports-heading">Exports and guides</h2>
+
+        <h3 id="export-functions">Export figures, data, and setup records</h3>
+        <ul>
+          <li><strong>Simulation.</strong> Export the 3D geometry, sample footprint, field-region plot, Gaussian beam views, or material R/T/A plot as PNG. A plot bundle includes a parameter-table PNG and CSV. The simulated material CSV records geometry, material inputs, diagnostics, and the calculated center-frequency response.</li>
+          <li><strong>Retrieval.</strong> Export the permittivity and permeability plots, reflection and transmission reconstructions, and TE/TM comparison plots when selected. The CSV records complex inputs, retrieved and reconstructed values, branch, residual, validity, model settings, and synthetic provenance when applicable. The accompanying tables include the simulation setup snapshot.</li>
+          <li><strong>Planner and method tables.</strong> Export symbolic matrices with acquisition-plan settings and counts, or save the method comparison and its parameter table.</li>
+        </ul>
+
+        <h3 id="variables-guide">Variables and equations guide</h3>
+        <p>The built-in guides document the inputs and outputs, units, coordinate systems, Gaussian and lens equations, sample rotation, slab and TE/TM formulas, the power budget, the approximate RCS scale, the retrieval methods, and acquisition counts. Open the expanded windows in MATLAB or use the standalone HTML guides from the project folder.</p>
+        <ul class="guide-links">
+          <li><a href="Variables_and_equations.html">Variables and equations</a></li>
+          <li><a href="Retrieval_method.html">S-parameter retrieval methods</a></li>
+          <li><a href="SymbolicTensors.html">Symbolic workspace and acquisition planner</a></li>
+          <li><a href="./#references">Published references</a></li>
+        </ul>
+      </section>
+
+      <section class="section" id="limitations" aria-labelledby="limitations-heading">
+        <h2 id="limitations-heading">Model limits</h2>
+        <p>The numerical solver assumes a single homogeneous, isotropic slab in air, with known normal thickness and calibrated complex reflection and transmission at one fixed incidence angle per spectrum. The anisotropic workspace is for symbolic analysis and planning.</p>
+        <ul>
+          <li><strong>Retrieval scope.</strong> Full tensor fitting, general multilayer inversion, reflection-only retrieval, and waveguide or coaxial-fixture short-circuited-line (SCL) retrieval require different models. Effective electric loss can include conductivity and intrinsic dielectric loss, which cannot be identified separately from one effective permittivity alone.</li>
+          <li><strong>Illumination scope.</strong> The Gaussian beam and field-region estimates approximate the setup. Antenna coupling, receiver-mode overlap, off-specular RCS, edge diffraction, surface roughness, lateral beam displacement, and full-wave finite-element solutions are outside the model.</li>
+          <li><strong>Laboratory validation.</strong> Perform calibration, reference-plane correction, and any time gating before importing data. The synthetic examples demonstrate software behavior and mathematical recovery. Experimental accuracy remains unverified.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <a href="./">Free Space Measurements</a>
+      <a href="https://github.com/tamayovegas/FREESPACEMEASUREMENTAPP">Source on GitHub</a>
+      <a href="#contents">Back to contents</a>
+    </div>
+  </footer>
+</body>
+</html>

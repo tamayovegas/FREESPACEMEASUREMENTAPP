@@ -4,6 +4,8 @@ Plan microwave measurements of flat samples, compare horn and lens setups, and r
 
 [**Open in MATLAB Online**](https://matlab.mathworks.com/open/github/v1?repo=tamayovegas/FREESPACEMEASUREMENTAPP&file=QuasiOpticalBistatic3D.m) · [**Download ZIP**](https://github.com/tamayovegas/FREESPACEMEASUREMENTAPP/archive/refs/heads/main.zip) · [**Website**](https://tamayovegas.github.io/FREESPACEMEASUREMENTAPP/)
 
+[**Watch the app video guide on YouTube**](https://www.youtube.com/watch?v=gQ4s39O1SfU)
+
 ## Quick start
 
 1. Sign in using **Open in MATLAB Online**, or extract the ZIP and open its project folder in desktop MATLAB.
